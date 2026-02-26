@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Claw Machine Game</title>
+  <meta name="description" content="เกมคีบตุ๊กตาพิกเซลอาร์ต 3 ด่าน เล่นได้เลยบนเบราว์เซอร์">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- Settings Button -->
+  <button id="settings-btn" class="settings-btn" title="ตั้งค่า">⚙️</button>
+
+  <!-- Settings Panel -->
+  <div id="settings-panel" class="settings-panel hidden">
+    <div class="settings-panel-inner">
+      <h3>⚙️ ตั้งค่า</h3>
+      <div class="setting-row">
+        <span>🎵 ดนตรีประกอบ</span>
+        <input type="range" id="volume-music" min="0" max="100" value="45">
+        <span id="music-val" class="vol-val">45%</span>
+      </div>
+      <div class="setting-row">
+        <span>🔊 เสียงเอฟเฟค</span>
+        <input type="range" id="volume-sfx" min="0" max="100" value="70">
+        <span id="sfx-val" class="vol-val">70%</span>
+      </div>
+      <button id="close-settings" class="panel-close-btn">ปิด</button>
+    </div>
+  </div>
+
+  <!-- Cabinet Button -->
+  <button id="cabinet-btn" class="cabinet-btn" title="ตู้เก็บตุ๊กตา">🗄️</button>
+
+  <!-- Cabinet Overlay -->
+  <div id="cabinet-overlay" class="cabinet-overlay hidden">
+    <div class="cabinet-panel">
+      <h3>🗄️ ตู้เก็บตุ๊กตา</h3>
+      <p class="cabinet-subtitle">ตุ๊กตาทั้งหมดที่เคยคีบได้</p>
+      <div id="cabinet-grid" class="cabinet-grid"></div>
+      <div class="cabinet-footer">
+        <span id="cabinet-count" class="cabinet-count"></span>
+        <button id="close-cabinet" class="panel-close-btn">ปิด</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrapper">
+    <div class="collection-box pix"></div>
+    <div class="claw-machine">
+      <div class="box pix">
+        <div class="machine-top pix">
+          <div class="arm-joint pix">
+            <div class="arm pix">
+              <div class="claws pix"></div>
+            </div>
+          </div>
+          <div class="rail vert pix"></div>
+          <div class="rail hori pix"></div>
+        </div>
+        <div class="machine-bottom pix">
+          <div class="collection-point pix"></div>
+        </div>
+      </div>
+      <div class="control pix">
+        <div class="cover left"></div>
+        <button class="hori-btn pix"></button>
+        <button class="vert-btn pix"></button>
+        <div class="cover right">
+          <div class="instruction pix"></div>
+        </div>
+        <div class="cover bottom"></div>
+        <div class="cover top">
+          <div class="collection-arrow pix"></div>
+        </div>
+        <div class="collection-point pix"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay hidden">
+    <div class="modal">
+      <h2 class="modal-title">ผ่านด่านแล้ว!</h2>
+      <p class="modal-message">ยินดีด้วย!</p>
+      <button class="modal-btn">ด่านถัดไป</button>
+    </div>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+
+</html>
